@@ -1,0 +1,16 @@
+<div>
+    <input [(ngModel)]="newAppointmentTitle" type="text" placeholder="Appointment description">
+    <input [(ngModel)]="newAppointmentDate" type="date" placeholder="Appointment date">
+    <input (click)="addAppointment()" type="submit" value="Add Appointment">
+</div>
+
+<ul>
+    @for (appointment of appointments; track appointment.id; let idx = $index){
+        <li>
+            {{ appointment.title}} {{ appointment.date | date:'dd.MM.yyyy' }}
+            <button (click)="deleteAppointment(idx)">Delete</button>
+        </li>
+    } @empty {
+        <li>No appointments scheduled.</li>
+    }
+</ul>
